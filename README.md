@@ -215,7 +215,7 @@ The tested setup is reForge + SDXL/Illustrious: session CFG 20, SkimmedCFG Linea
 
 The default 0.03 is provisional and based on user preferences, not a universal optimum. Single Scale is covered by synthetic tests, but its Auto image behavior remains unverified. All four DifferenceCFG methods support Auto in v3. Replace/Dual Scales, custom CFG functions and CFG at or below 1 use the manual fallback. Forge Neo also uses manual fallback: its existing manual support does not establish Auto support.
 
-PNG metadata stores Auto ON/OFF, Budget and algorithm. Old PNGs without Auto metadata restore Auto OFF. Fresh UI sessions use `skim-budget-v3-experimental`. Restoring v1/v2 retains the old behavior, including manual fallback for non-linear methods. Session CFG is adjustable; CFG 20 / interpolation 3 is a tested example, not a requirement. See [v3 implementation and tests](AUTO_V3_VALIDATION.md); v3 images remain unverified.
+PNG metadata stores Auto ON/OFF, Budget and algorithm. Old PNGs without Auto metadata restore Auto OFF. Fresh UI sessions use `skim-budget-v3-experimental`. Restoring v1/v2 retains the old behavior, including manual fallback for non-linear methods. Session CFG is adjustable; CFG 20 / interpolation 3 is a tested example, not a requirement. Image-generation results for Auto v3 remain unverified.
 
 | Console status | Meaning |
 |---|---|
@@ -230,7 +230,7 @@ Statistics include only successful AUTO_APPLIED calls. PNG summaries are cumulat
 
 For the preceding v2 build on 2026-11-17, all 57 regression tests passed without skips in the installed reForge environment. User-run generations demonstrated Auto application on three seeds, zero-Budget behavior, PNG Info restoration in both Auto states and manual/Auto switching reproducibility. Image agreement was visual, not a pixel-level comparison. Hires.fix, LoRA, other models, broader extension combinations, Forge Classic Auto, GPU overhead and VRAM overhead remain unverified.
 
-See [current validation](VALIDATION_2026-11-17.md), [document index](DOCUMENTATION.md) and [interface contract](AUTO_REFERENCE_CONTRACT.md). Earlier manual-image measurements in this README are separate from Auto validation.
+Earlier manual-image measurements in this README are separate from Auto validation.
 
 # 日本語
 
@@ -449,7 +449,7 @@ Auto連携に対応した[DifferenceCFG](https://github.com/seti9585/sd-webui-Di
 
 0.03は利用者の好みに基づく暫定値で、普遍的な最適値ではありません。Single Scaleは合成入力によるテスト対象ですが、Autoの実画像は未確認です。v3はDifferenceCFGの全4方式に対応します。Replace・Dual Scales、特殊なCFG関数、CFGが1以下の場合は手動設定へ戻ります。Forge Neoも手動へ戻るため、既存の手動機能の対応とAuto対応は区別してください。
 
-PNGにはAutoのON/OFF・Budget・アルゴリズムを保存します。Auto情報のない旧PNGではAuto OFFへ戻します。新規UIは`skim-budget-v3-experimental`を使用します。v1・v2のPNG復元時は以前の動作を維持し、linear_distance以外では手動へ戻ります。CFG 20・Linear Interpolation 3は検証例であり、固定条件ではありません。[v3の実装・テスト記録](AUTO_V3_VALIDATION.md)を参照してください。v3の実画像は未確認です。
+PNGにはAutoのON/OFF・Budget・アルゴリズムを保存します。Auto情報のない旧PNGではAuto OFFへ戻します。新規UIは`skim-budget-v3-experimental`を使用します。v1・v2のPNG復元時は以前の動作を維持し、linear_distance以外では手動へ戻ります。CFG 20・Linear Interpolation 3は検証例であり、固定条件ではありません。Auto v3の実画像は未確認です。
 
 | ログの表示 | 意味 |
 |---|---|
@@ -465,8 +465,6 @@ Reference統計はAUTO_APPLIEDだけを対象とします。PNGには現在の�
 **事実：** 従来のv2は2026年11月17日にインストール先の環境で57テストが成功し、スキップはありませんでした。利用者が実行した生成では、3 seedでのAuto適用、Budget 0、Auto ON/OFF双方のPNG Info復元、手動とAutoの切り替え後の再現性を確認しました。画像の一致は目視であり、画素単位の比較ではありません。
 
 **未確認：** Hires.fix、LoRA、他モデル、広範な他拡張との併用、Forge ClassicのAuto、GPU速度・VRAMの増分です。既存の手動機能の実測値をAutoの画質実績とは扱いません。
-
-[最新の検証記録](VALIDATION_2026-11-17.md)・[文書一覧](DOCUMENTATION.md)・[受け渡し仕様](AUTO_REFERENCE_CONTRACT.md)も参照してください。
 
 ## Acknowledgements / 謝辞
 
